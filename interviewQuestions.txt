@@ -1,0 +1,123 @@
+1)HANDLE DATATABLE
+
+WebDriver driver = new ChromeDriver();
+driver.get("https://example.com/table");
+
+// Locate the table
+WebElement table = driver.findElement(By.id("myTable"));
+
+// Get all rows
+List<WebElement> rows = table.findElements(By.tagName("tr"));
+
+for (WebElement row : rows) {
+    List<WebElement> cells = row.findElements(By.tagName("td"));
+    for (WebElement cell : cells) {
+        System.out.println(cell.getText());
+    }
+}
+
+
+CLICKING A BUTTON IN A SPECIFIC ROW:
+
+WebElement button = driver.findElement(By.xpath("//table[@id='myTable']//tr[2]//button"));
+button.click()
+
+VALIDATING DATA IN A SPECIFIC CELL:
+
+String cellData = driver.findElement(By.xpath("//table[@id='myTable']//tr[3]/td[2]")).getText();
+Assert.assertEquals(cellData, "Expected Value");
+
+
+2)FIND BROAKEN LINKS
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.List;
+
+public class BrokenLinkChecker {
+    public static void main(String[] args) {
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://example.com");
+
+        List<WebElement> links = driver.findElements(By.tagName("a"));
+
+        for (WebElement link : links) {
+            String url = link.getAttribute("href");
+            if (url == null || url.isEmpty()) {
+                System.out.println("URL is empty or null");
+                continue;
+            }
+
+            try {
+                HttpURLConnection connection = (HttpURLConnection) (new URL(url).openConnection());
+                connection.setRequestMethod("HEAD");
+                connection.connect();
+                int responseCode = connection.getResponseCode();
+
+                if (responseCode >= 400) {
+                    System.out.println("Broken link: " + url + " - Code: " + responseCode);
+                } else {
+                    System.out.println("Valid link: " + url + " - Code: " + responseCode);
+                }
+
+            } catch (Exception e) {
+                System.out.println("Exception for URL: " + url + " - Message: " + e.getMessage());
+            }
+        }
+
+        driver.quit();
+    }
+}
+
+3)FIND BROAKEN IMAGE
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.List;
+
+public class BrokenImageChecker {
+    public static void main(String[] args) {
+        WebDriver driver = new ChromeDriver();
+        driver.get("https://example.com");
+
+        List<WebElement> images = driver.findElements(By.tagName("img"));
+
+        for (WebElement img : images) {
+            String imageUrl = img.getAttribute("src");
+
+            if (imageUrl == null || imageUrl.isEmpty()) {
+                System.out.println("Image URL is empty or null");
+                continue;
+            }
+
+            try {
+                HttpURLConnection connection = (HttpURLConnection) (new URL(imageUrl).openConnection());
+                connection.setRequestMethod("HEAD");
+                connection.connect();
+                int responseCode = connection.getResponseCode();
+
+                if (responseCode >= 400) {
+                    System.out.println("Broken image: " + imageUrl + " - Code: " + responseCode);
+                } else {
+                    System.out.println("Valid image: " + imageUrl + " - Code: " + responseCode);
+                }
+
+            } catch (Exception e) {
+                System.out.println("Exception for image URL: " + imageUrl + " - Message: " + e.getMessage());
+            }
+        }
+
+        driver.quit();
+    }
+}
+

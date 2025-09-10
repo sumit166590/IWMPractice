@@ -1,0 +1,14 @@
+ what is single ton class
+ what is glue in cucumber
+ diff between Background and Befor 
+ can we write multiple stepDefinition
+ if we have ststic block, instance block, constructor, main methode then what is execution order
+ what is single ton class
+ diff between path and query param
+ 
+ 
+ 
+ 
+
+
+
